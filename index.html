@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сбрось трубку! — тренажёр защиты от телефонных мошенников</title>
+<style>
+  :root{
+    --ink:#12212b; --muted:#5b6b76; --line:#dde5ea; --bg:#eff3f6;
+    --card:#ffffff; --accent:#e63946; --ok:#2a9d8f; --warn:#e9a23b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","PT Sans",-apple-system,system-ui,Arial,sans-serif;
+    font-size:20px; line-height:1.5;
+    min-height:100vh;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:24px 18px 48px}
+
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .brand .dot{width:14px;height:14px;border-radius:50%;background:var(--accent);flex:none}
+  .brand b{font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+  h1{font-size:44px;line-height:1.08;margin:0 0 14px;letter-spacing:-.02em;font-weight:800}
+  h1 span{color:var(--accent)}
+  .lead{font-size:22px;color:var(--muted);margin:0 0 26px;max-width:620px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+
+  .rules{list-style:none;padding:0;margin:0 0 26px}
+  .rules li{display:flex;gap:14px;align-items:flex-start;padding:10px 0;font-size:19px}
+  .rules .n{
+    flex:none;width:30px;height:30px;border-radius:50%;background:#eef2f5;color:var(--ink);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;margin-top:2px
+  }
+
+  button{font-family:inherit;font-size:21px;cursor:pointer}
+  .btn{
+    display:block;width:100%;border:0;border-radius:16px;padding:20px 22px;
+    background:var(--accent);color:#fff;font-weight:700;text-align:center;
+    transition:transform .06s ease, filter .15s ease;
+  }
+  .btn:hover{filter:brightness(1.05)}
+  .btn:active{transform:scale(.995)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+
+  .meta{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:var(--muted);margin-bottom:14px;font-weight:600;letter-spacing:.02em}
+  .bar{height:6px;background:#e4eaee;border-radius:99px;overflow:hidden;margin-bottom:24px}
+  .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s ease}
+
+  .caller{font-size:16px;color:var(--muted);margin-bottom:8px}
+  .caller b{color:var(--ink)}
+  h2{font-size:30px;line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+  .quote{
+    font-size:22px;line-height:1.45;margin:0 0 24px;padding:18px 20px;
+    background:#f6f8fa;border-left:4px solid var(--accent);border-radius:0 14px 14px 0
+  }
+
+  .options{display:flex;flex-direction:column;gap:12px;margin:0 0 4px}
+  .opt{
+    width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;
+    padding:18px 20px;line-height:1.35;color:var(--ink);display:flex;gap:14px;align-items:flex-start
+  }
+  .opt .k{flex:none;width:28px;height:28px;border-radius:50%;background:#eef2f5;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;margin-top:1px}
+  .opt:hover{border-color:#c6d2da}
+  .opt.right{border-color:var(--ok);background:#f2fbf9}
+  .opt.right .k{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--accent);background:#fdf3f4}
+  .opt.wrong .k{background:var(--accent);color:#fff}
+  .opt:disabled{cursor:default;opacity:1}
+
+  .feedback{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+  .verdict{font-size:19px;font-weight:700;margin:0 0 8px}
+  .verdict.ok{color:var(--ok)}
+  .verdict.no{color:var(--accent)}
+  .why{font-size:19px;margin:0 0 14px;color:#2b3a44}
+  .rule{font-size:18px;margin:0 0 22px;color:var(--muted)}
+  .rule b{color:var(--ink)}
+
+  .score{font-size:74px;font-weight:800;line-height:1;letter-spacing:-.03em;margin:6px 0 6px}
+  .score small{font-size:26px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .verdict-line{font-size:24px;font-weight:700;margin:0 0 20px}
+  .box{background:#f6f8fa;border-radius:16px;padding:20px 22px;margin:22px 0}
+  .box h3{font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .box ul{margin:0;padding-left:22px}
+  .box li{font-size:19px;margin-bottom:6px}
+
+  .foot{margin-top:26px;font-size:15px;color:var(--muted);line-height:1.45}
+
+  @media (max-width:520px){
+    h1{font-size:36px}
+    h2{font-size:26px}
+    .quote{font-size:20px}
+    .card{padding:22px}
+    .opt{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="dot"></span><b>Сбрось трубку! · тренажёр</b></div>
+  <main id="app"></main>
+  <p class="foot">Проект Лицея № 6, Благовещенск. Тренажёр не собирает данные и работает без интернета.</p>
+</div>
+
+<script>
+const SCENARIOS = [
+  {
+    title: "Служба безопасности банка",
+    caller: "8 800 555-35-35",
+    quote: "«Здравствуйте! С вашей карты пытаются списать 47 000 рублей. Чтобы остановить операцию, продиктуйте код из СМС — он сейчас придёт».",
+    options: [
+      "Продиктовать код — иначе деньги спишут",
+      "Сбросить и позвонить в банк по номеру с обратной стороны карты",
+      "Назвать номер карты и срок действия, код не говорить"
+    ],
+    correct: 1,
+    why: "Сотрудник банка никогда не спрашивает код из СМС. Этот код — ваша подпись под операцией: продиктовав его, вы сами подтверждаете перевод мошеннику. Номер поддельный, его подменяют.",
+    rule: "Код из СМС не называется никому. Никогда."
+  },
+  {
+    title: "«Безопасный счёт»",
+    caller: "8 495 120-44-10",
+    quote: "«На ваше имя оформлен кредит. Чтобы его отменить, переведите свои сбережения на защищённый счёт Центрального банка».",
+    options: [
+      "Перевести деньги на указанный счёт",
+      "Сбросить: «безопасных счетов» не существует",
+      "Снять наличные и перевести через банкомат"
+    ],
+    correct: 1,
+    why: "У Центрального банка нет «безопасных счетов» для частных лиц, а сотрудники не звонят гражданам с такими предложениями. Любая просьба перевести деньги «для сохранности» — мошенничество.",
+    rule: "Деньги не переводятся «на сохранение» — никому."
+  },
+  {
+    title: "«Мама, я в беде»",
+    caller: "Неизвестный номер",
+    quote: "«Мам, я попал в аварию, нужны деньги. Телефон разбит, не звони мне — перезвонит следователь».",
+    options: [
+      "Сразу перевести деньги, пока не поздно",
+      "Сбросить и перезвонить сыну или внуку по его номеру",
+      "Ждать звонка «следователя» и делать, что скажет"
+    ],
+    correct: 1,
+    why: "Мошенники играют на страхе и запрещают проверять. Один звонок самому родственнику по известному вам номеру разрушает всю схему. Голос сейчас легко подделать.",
+    rule: "Сначала услышьте голос родного человека — потом любые деньги."
+  },
+  {
+    title: "Задержанная посылка",
+    caller: "Курьерская служба",
+    quote: "«Ваша посылка задержана на складе. Назовите код из СМС, чтобы курьер смог её передать».",
+    options: [
+      "Назвать код — посылка важная",
+      "Сказать, что никаких посылок не ждёте, и сбросить",
+      "Отправить код ответным СМС"
+    ],
+    correct: 1,
+    why: "Код из СМС подтверждает вход в ваш аккаунт или оплату. Курьеру он не нужен никогда. Если посылка реальна, её привезёт курьер без кодов.",
+    rule: "Код — только для вас. Не для курьера, не для банка, не для полиции."
+  },
+  {
+    title: "Крупный выигрыш",
+    caller: "Радиостанция",
+    quote: "«Поздравляем! Вы выиграли 300 000 рублей. Для получения оплатите комиссию 3 500 рублей».",
+    options: [
+      "Оплатить комиссию — приз больше",
+      "Сбросить: настоящий приз не требует платежа",
+      "Сообщить данные карты для перевода приза"
+    ],
+    correct: 1,
+    why: "Настоящий розыгрыш не просит денег вперёд. Любая «комиссия за приз», «налог» или «оплата доставки» — признак обмана.",
+    rule: "Приз не может стоить денег."
+  },
+  {
+    title: "Ссылка «от поликлиники»",
+    caller: "СМС от «Госуслуг»",
+    quote: "«Для подтверждения записи к врачу перейдите по ссылке: gosuslugi-zdorovie.ru/confirm и введите логин и пароль».",
+    options: [
+      "Перейти по ссылке и ввести данные",
+      "Не открывать ссылку, а зайти в приложение «Госуслуги» самому",
+      "Переслать ссылку родственникам — пусть проверят"
+    ],
+    correct: 1,
+    why: "Адрес отличается от официального: настоящий — gosuslugi.ru. Ссылка ведёт на поддельную страницу, где крадут логин, пароль и код. Заходить нужно только через приложение или адрес, набранный вручную.",
+    rule: "Ссылку из СМС не открываем — заходим в приложение сами."
+  },
+  {
+    title: "«Помощь с телефоном»",
+    caller: "Техподдержка",
+    quote: "«Я из техподдержки. Установите программу удалённого доступа, и я всё исправлю — вы только нажмите „разрешить“».",
+    options: [
+      "Установить программу — иначе не починят",
+      "Отказаться, сбросить и не давать доступ к телефону",
+      "Назвать пароль от банка, но программу не ставить"
+    ],
+    correct: 1,
+    why: "С удалённым доступом мошенник видит ваш экран, читает СМС и может переводить деньги от вашего имени. Ни один банк и ни одна поддержка не просят установить такую программу.",
+    rule: "Удалённый доступ к телефону не даём никому."
+  },
+  {
+    title: "«Доход 30% в месяц»",
+    caller: "Инвестиционный бот",
+    quote: "«Вложите 10 000 — через месяц вернём 13 000. Гарантия. Осталось два места».",
+    options: [
+      "Вложить небольшую сумму для проверки",
+      "Проверить лицензию на сайте Банка России: нет лицензии — отказ",
+      "Поверить: обещают гарантию и договор"
+    ],
+    correct: 1,
+    why: "Гарантированной сверхдоходности не бывает: доход всегда связан с риском. Организация, которая принимает деньги, должна иметь лицензию — её наличие проверяется в реестре Банка России.",
+    rule: "Обещают гарантию и 30% — это не инвестиции."
+  }
+];
+
+const app = document.getElementById('app');
+let index = 0;
+let score = 0;
+let answered = false;
+
+function startScreen(){
+  app.innerHTML = `
+    <h1>Сбрось <span>трубку!</span></h1>
+    <p class="lead">Восемь звонков мошенника. В каждом — три варианта ответа и только один безопасный. Проверьте себя так же, как это сделают ваши бабушка и дедушка.</p>
+    <div class="card">
+      <ul class="rules">
+        <li><span class="n">1</span><span>Читайте слова «мошенника» и выбирайте, что сделаете вы.</span></li>
+        <li><span class="n">2</span><span>После ответа будет разбор: почему так, а не иначе.</span></li>
+        <li><span class="n">3</span><span>В конце — счёт и четыре правила, которые стоит запомнить.</span></li>
+      </ul>
+      <button class="btn" id="start">Начать тренажёр</button>
+    </div>`;
+  document.getElementById('start').addEventListener('click', () => { index = 0; score = 0; renderQuestion(); });
+}
+
+function renderQuestion(){
+  answered = false;
+  const s = SCENARIOS[index];
+  const pct = Math.round(((index + 1) / SCENARIOS.length) * 100);
+  app.innerHTML = `
+    <div class="meta"><span>Звонок ${index + 1} из ${SCENARIOS.length}</span><span>Правильно: ${score}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="card">
+      <div class="caller">Звонит: <b>${s.caller}</b></div>
+      <h2>${s.title}</h2>
+      <p class="quote">${s.quote}</p>
+      <div class="options" id="options">
+        ${s.options.map((o, i) => `<button class="opt" data-i="${i}"><span class="k">${String.fromCharCode(1040 + i)}</span><span>${o}</span></button>`).join('')}
+      </div>
+      <div id="after"></div>
+    </div>`;
+  document.querySelectorAll('.opt').forEach(btn => {
+    btn.addEventListener('click', () => answer(Number(btn.dataset.i)));
+  });
+}
+
+function answer(i){
+  if (answered) return;
+  answered = true;
+  const s = SCENARIOS[index];
+  const ok = i === s.correct;
+  if (ok) score++;
+  document.querySelectorAll('.opt').forEach(btn => {
+    const n = Number(btn.dataset.i);
+    btn.disabled = true;
+    if (n === s.correct) btn.classList.add('right');
+    else if (n === i) btn.classList.add('wrong');
+  });
+  document.getElementById('after').innerHTML = `
+    <div class="feedback">
+      <p class="verdict ${ok ? 'ok' : 'no'}">${ok ? 'Верно. Так и надо.' : 'Опасно. Мошенник бы этого и ждал.'}</p>
+      <p class="why">${s.why}</p>
+      <p class="rule"><b>Правило:</b> ${s.rule}</p>
+      <button class="btn" id="next">${index + 1 < SCENARIOS.length ? 'Следующий звонок' : 'Показать результат'}</button>
+    </div>`;
+  document.getElementById('next').addEventListener('click', () => {
+    index++;
+    if (index < SCENARIOS.length) renderQuestion(); else renderResult();
+  });
+}
+
+function renderResult(){
+  const total = SCENARIOS.length;
+  let line, sub;
+  if (score === total) { line = 'Вас не обмануть'; sub = 'Все восемь схем распознаны. Теперь научите кого-то из старших.'; }
+  else if (score >= 6) { line = 'Хороший результат'; sub = 'Одна-две схемы ещё опасны. Пройдите тренажёр ещё раз и разберите ошибки.'; }
+  else if (score >= 4) { line = 'Половина звонков опасна'; sub = 'Мошенники работают именно по таким сценариям. Разберите каждую ошибку с родственником.'; }
+  else { line = 'Нужно потренироваться'; sub = 'Пройдите тренажёр вместе со взрослым и обсудите каждый разбор.'; }
+
+  app.innerHTML = `
+    <div class="card">
+      <p class="score">${score}<small> / ${total}</small></p>
+      <p class="verdict-line">${line}</p>
+      <p class="why">${sub}</p>
+      <button class="btn" id="again">Пройти заново</button>
+      <div class="box">
+        <h3>Если деньги уже перевели</h3>
+        <ul>
+          <li>Позвоните в банк по номеру с обратной стороны карты и заблокируйте её.</li>
+          <li>Сообщите о переводе в банк — часть операций удаётся остановить.</li>
+          <li>Подайте заявление в полицию: 102 или через сайт МВД.</li>
+          <li>Сохраните переписку, номера и чеки — это доказательства.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Четыре правила</h3>
+        <ul>
+          <li>Код из СМС — никому.</li>
+          <li>«Безопасных счетов» не существует.</li>
+          <li>Ссылки из СМС не открываем — заходим в приложение сами.</li>
+          <li>Сомневаетесь — сбросьте и перезвоните сами по официальному номеру.</li>
+        </ul>
+      </div>
+    </div>`;
+  document.getElementById('again').addEventListener('click', startScreen);
+}
+
+startScreen();
+</script>
+</body>
+</html>
