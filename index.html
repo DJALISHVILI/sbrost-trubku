@@ -102,7 +102,7 @@
 <div class="wrap">
   <div class="brand"><span class="dot"></span><b>Сбрось трубку! · тренажёр</b></div>
   <main id="app"></main>
-  <p class="foot">Проект Лицея № 6, Благовещенск. Тренажёр не собирает данные и работает без интернета.</p>
+  <p class="foot">Проект Лицея № 6, Благовещенск. Тренажёр не собирает персональные данные: после прохождения анонимный результат (число верных ответов) отправляется организатору.</p>
 </div>
 
 <script>
@@ -308,6 +308,9 @@ const app = document.getElementById('app');
 let index = 0;
 let score = 0;
 let answered = false;
+let wrongAnswers = [];
+
+const REPORT_URL = "https://sbrost-trubku-report.m6027451.workers.dev/report";
 
 function startScreen(){
   app.innerHTML = `
@@ -321,7 +324,7 @@ function startScreen(){
       </ul>
       <button class="btn" id="start">Начать тренажёр</button>
     </div>`;
-  document.getElementById('start').addEventListener('click', () => { index = 0; score = 0; renderQuestion(); });
+  document.getElementById('start').addEventListener('click', () => { index = 0; score = 0; wrongAnswers = []; renderQuestion(); });
 }
 
 function renderQuestion(){
@@ -350,7 +353,7 @@ function answer(i){
   answered = true;
   const s = SCENARIOS[index];
   const ok = i === s.correct;
-  if (ok) score++;
+  if (ok) score++; else wrongAnswers.push(index);
   document.querySelectorAll('.opt').forEach(btn => {
     const n = Number(btn.dataset.i);
     btn.disabled = true;
@@ -404,6 +407,19 @@ function renderResult(){
       </div>
     </div>`;
   document.getElementById('again').addEventListener('click', startScreen);
+  sendReport();
+}
+
+function sendReport(){
+  if (!REPORT_URL) return;
+  try {
+    fetch(REPORT_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ total: SCENARIOS.length, score: score, wrong: wrongAnswers }),
+      keepalive: true
+    }).catch(() => {});
+  } catch (e) {}
 }
 
 startScreen();
